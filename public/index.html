@@ -1,0 +1,256 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BrainBridge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#home">[B] BrainBridge</a>
+
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#quiz">QUIZ</a>
+    <a href="#decay">DECAY TRACKER</a>
+    <a href="#notes">NOTE MAKER</a>
+    <a href="#decision">DECISION LAB</a>
+  </nav>
+
+  <a href="#profile" class="profile-btn">
+    <span>◉</span> PROFILE
+  </a>
+</header>
+
+<main>
+  <section id="home" class="page active">
+    <div class="eyebrow">BRAINBRIDGE / FEATURED MODULES</div>
+    <div class="stage">
+      <button id="prev">‹</button>
+      <div class="deck">
+
+        <article class="slide">
+          <small>// 01 / QUIZ MODE</small>
+          <div class="inside">
+            <div>
+              <h1>Quiz<span>.</span></h1>
+              <p>Test your knowledge subject by subject with focused active recall.</p>
+              <a href="#quiz">Start a quiz →</a>
+            </div>
+            <div class="preview">
+              <b>QUESTION 03 / 05</b>
+              <h3>Which data structure follows LIFO?</h3>
+              <p>◉ Stack</p><p>○ Queue</p><p>○ Tree</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <small>// 02 / MEMORY ANALYTICS</small>
+          <div class="inside">
+            <div>
+              <h1>Knowledge<br>Decay<span>.</span></h1>
+              <p>Discover which subjects need attention and when to revise.</p>
+              <a href="#decay">View tracker →</a>
+            </div>
+            <div class="preview">
+              <b>SUBJECT STRENGTH</b>
+              <div class="mini">
+                <i style="height:78%"></i>
+                <i style="height:54%"></i>
+                <i style="height:86%"></i>
+                <i style="height:42%"></i>
+                <i style="height:67%"></i>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <small>// 03 / DOCUMENT INTELLIGENCE</small>
+          <div class="inside">
+            <div>
+              <h1>Note<br>Maker<span>.</span></h1>
+              <p>Transform lecture PDFs into organized notes and flashcards.</p>
+              <a href="#notes">Create notes →</a>
+            </div>
+            <div class="preview">
+              <b>DOCUMENT INPUT / PDF</b>
+              <h2>PDF</h2>
+              <p>Extract concepts → notes → flashcards</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <small>// 04 / PERSONAL STUDY ADVISOR</small>
+          <div class="inside">
+            <div>
+              <h1>Decision<br>Lab<span>.</span></h1>
+              <p>Ask what to do next and get priorities based on your tracker.</p>
+              <a href="#decision">Explore →</a>
+            </div>
+            <div class="preview">
+              <b>BRAINBRIDGE / ADVISOR</b>
+              <p>What should I do now?</p>
+              <p>Start with your weakest subject.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <button id="next">›</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section id="quiz" class="page">
+    <h1>Choose a <em>subject.</em></h1>
+    <div id="subjects" class="subjects"></div>
+    <div id="quizbox"></div>
+  </section>
+
+  <section id="decay" class="page">
+    <h1>Knowledge <em>decay.</em></h1>
+    <p>Illustrative subject-strength scores; quiz attempts update these estimates.</p>
+    <div class="analytics">
+      <div id="chart" class="chart"></div>
+      <aside>
+        <h3>GRAPH LEGEND</h3>
+        <p>🟢 75–100% Strong recall</p>
+        <p>🟡 50–74% Moderate</p>
+        <p>🔴 0–49% Needs review</p>
+        <h3>YOUR NEXT PRIORITY</h3>
+        <b id="priority"></b>
+        <p>Start with your lowest estimated subject score.</p>
+        <p id="performance-meta"></p>
+      </aside>
+    </div>
+  </section>
+
+  
+<section id="notes" class="page">
+  <h1>Note <em>maker.</em></h1>
+
+  <div id="drop" class="drop">
+    ⇧
+    <h2>Drag & drop a PDF here</h2>
+    <label>
+      or choose a file
+      <input id="pdf" type="file" accept=".pdf,application/pdf">
+    </label>
+    <small>PDF · MAX 15 MB</small>
+  </div>
+
+  <p id="selected-file">No PDF selected.</p>
+
+  <div class="note-details">
+    <input id="note-title" type="text" placeholder="Document title (optional)">
+    <input id="note-subject" type="text" placeholder="Subject (e.g. Computer Science)">
+    <input id="note-course" type="text" placeholder="Course (optional)">
+  </div>
+
+  <button type="button" id="uploadBtn">
+    Upload & Generate Notes →
+  </button>
+
+  <p id="upload-status" role="status" aria-live="polite"></p>
+  <div id="output"></div>
+
+<div class="saved-notes-section">
+  <h2>My Saved Notes</h2>
+  <p>Access your previously generated study notes.</p>
+
+  <button type="button" id="loadSavedNotes">
+    View Saved Notes →
+  </button>
+
+  <div id="savedNotesList"></div>
+  <div id="savedNoteContent"></div>
+  </div>
+
+</section>
+
+
+  <section id="decision" class="page">
+    <h1>Decision <em>lab.</em></h1>
+    <p>Ask a question and get a recommendation informed by your decay tracker.</p>
+    <form id="ask">
+      <input id="question" placeholder="What should I do now?" required>
+      <button>Ask →</button>
+    </form>
+    <div id="answer"></div>
+  </section> 
+  <section id="profile" class="page">
+  <div class="section-heading">
+    <p class="eyebrow">STUDENT COMMAND CENTRE</p>
+    <h1>MY PROFILE</h1>
+    <p>Your personal and academic dashboard.</p>
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-avatar">[S]</div>
+    <div>
+      <h2 id="profile-name">Loading profile...</h2>
+      <p id="profile-email">Loading account...</p>
+      <p id="profile-college"></p>
+    </div>
+  </div>
+
+  <div class="profile-stats">
+    <article class="profile-stat">
+      <span>QUIZ ATTEMPTS</span>
+      <strong id="profile-attempts">—</strong>
+    </article>
+    <article class="profile-stat">
+      <span>AVERAGE MARKS</span>
+      <strong id="profile-average">—</strong>
+    </article>
+  </div>
+
+  <div class="profile-panel">
+    <h2>SUBJECT-WISE PERFORMANCE</h2>
+    <div id="profile-subjects">Loading your marks...</div>
+  </div>
+
+  <div class="profile-panel">
+    <h2>PERSONAL DETAILS</h2>
+    <form id="profile-form">
+      <label>Full name</label>
+      <input id="profile-full-name" type="text" placeholder="Your full name">
+
+      <label>College</label>
+      <input id="profile-college-input" type="text" placeholder="Your college">
+
+      <label>Degree</label>
+      <input id="profile-degree" type="text" placeholder="e.g. B.Tech Computer Science">
+
+      <label>Year of study</label>
+      <input id="profile-year" type="text" placeholder="e.g. 2nd Year">
+
+      <button type="submit">SAVE PROFILE →</button>
+      <p id="profile-status"></p>
+    </form>
+  </div>
+
+  <button type="button" id="profile-signout" class="profile-signout">
+    SIGN OUT
+  </button>
+</section>
+</main>
+
+<footer>
+  LEARN · RETAIN · DECIDE · GROW
+  <span>BRAINBRIDGE / V1.0</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+
+<script src="app.js"></script>
+</body>
+</html>

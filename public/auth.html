@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainBridge | Login</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #020d08;
+      color: #d8ffe9;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .auth-box {
+      width: 90%;
+      max-width: 420px;
+      padding: 40px;
+      background: #06170f;
+      border: 1px solid #087747;
+      border-radius: 16px;
+      box-shadow: 0 0 35px #00f59b12;
+    }
+
+    h1 {
+      color: #00f59b;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #91ae9e;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 15px;
+      background: #020d08;
+      border: 1px solid #18583c;
+      color: white;
+      border-radius: 6px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #00f59b;
+      color: #00150c;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .switch {
+      text-align: center;
+      color: #00f59b;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="auth-box">
+  <h1 id="heading">Welcome Back.</h1>
+  <p id="description">Login to your BrainBridge account.</p>
+
+  <form id="authForm">
+    <input
+      type="text"
+      id="name"
+      placeholder="Your name"
+      autocomplete="name"
+      hidden
+    >
+
+    <input
+      type="email"
+      id="email"
+      placeholder="Email address"
+      autocomplete="email"
+      required
+    >
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Password"
+      autocomplete="current-password"
+      minlength="6"
+      required
+    >
+
+    <button type="submit" id="submitBtn">Login</button>
+  </form>
+
+  <div class="switch" id="switchMode">
+    New here? Create an account
+  </div>
+  <div class="switch" id="forgotPassword">
+  Forgot Password?
+  </div>
+
+  <div id="message" role="status" aria-live="polite"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const message = document.getElementById("message");
+  const form = document.getElementById("authForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const nameInput = document.getElementById("name");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const switchMode = document.getElementById("switchMode");
+  const forgotPassword =
+  document.getElementById("forgotPassword");
+
+  // Check that the Supabase SDK loaded.
+  if (!window.supabase || !window.supabase.createClient) {
+    message.textContent =
+      "Supabase SDK failed to load. Check your internet connection and refresh.";
+    return;
+  }
+
+  // Initialize the existing BrainBridge Supabase project.
+  const supabaseClient = window.supabase.createClient(
+    "https://zqearsimktwbouhlwwlu.supabase.co",
+    "sb_publishable_tr7njbuh8Me_2bEpMxrcFw_qKETzbZu"
+  );
+
+  let isSignup = false;
+  forgotPassword.addEventListener("click", async () => {
+  const email = emailInput.value.trim();
+
+  if (!email) {
+    message.textContent = "Please enter your email address first.";
+    emailInput.focus();
+    return;
+  }
+
+  message.textContent = "Sending password reset email...";
+
+  const { error } =
+    await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + "/reset-password.html"
+    });
+
+  if (error) {
+    message.textContent = error.message;
+  } else {
+    message.textContent =
+      "Password reset link sent! Check your email.";
+  }
+  });
+
+  switchMode.addEventListener("click", () => {
+    isSignup = !isSignup;
+
+    document.getElementById("heading").textContent =
+      isSignup ? "Create Account." : "Welcome Back.";
+
+    document.getElementById("description").textContent =
+      isSignup
+        ? "Join the BrainBridge community."
+        : "Login to your BrainBridge account.";
+
+    nameInput.hidden = !isSignup;
+    nameInput.required = isSignup;
+
+    passwordInput.autocomplete =
+      isSignup ? "new-password" : "current-password";
+
+    submitBtn.textContent = isSignup ? "Sign Up" : "Login";
+
+    switchMode.textContent =
+      isSignup
+        ? "Already have an account? Login"
+        : "New here? Create an account";
+
+    message.textContent = "";
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    message.textContent = "Connecting to BrainBridge...";
+    submitBtn.disabled = true;
+
+    try {
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (isSignup) {
+        const { data, error } =
+          await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: {
+              data: {
+                full_name: nameInput.value.trim()
+              }
+            }
+          });
+
+        if (error) throw error;
+
+        if (data.session) {
+          message.textContent = "Account created! Redirecting...";
+          window.location.replace("/index.html");
+        } else {
+          message.textContent =
+            "Account created. Please confirm your email, then log in.";
+        }
+
+      } else {
+        const { data, error } =
+          await supabaseClient.auth.signInWithPassword({
+            email,
+            password
+          });
+
+        if (error) throw error;
+
+        if (!data.session) {
+          throw new Error("Login succeeded but no session was returned.");
+        }
+
+        message.textContent = "Login successful! Redirecting...";
+        window.location.replace("/index.html");
+      }
+
+    } catch (error) {
+      message.textContent = error.message || "Authentication failed.";
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+});
+</script>
+
+</body>
+</html>
